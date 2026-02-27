@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DOY / Midoru</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@3/tsparticles.bundle.min.js"></script>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0a0a1f;
+  overflow-x: hidden;
+  font-family: ui-sans-serif, system-ui;
+}
+
+#tsparticles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ネオン */
+.neon-text {
+  text-shadow:
+    0 0 10px #00ff9d,
+    0 0 20px #00ff9d,
+    0 0 40px #00ff9d;
+}
+
+/* 虹枠 */
+.rainbow-border {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.rainbow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    red, orange, yellow, lime,
+    cyan, blue, violet, red
+  );
+  background-size: 300% 300%;
+  animation: rainbowFlow 6s linear infinite;
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+@keyframes rainbowFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.section-box {
+  backdrop-filter: blur(25px);
+  background: rgba(0,0,0,0.45);
+  border-radius: 2rem;
+  padding: 60px 40px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: rgba(0,0,0,0.8);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+</style>
+</head>
+
+<body class="text-white flex flex-col items-center p-6 gap-20">
+
+<div id="tsparticles"></div>
+
+<!-- メインカード -->
+<div id="main-card" class="rainbow-border w-full max-w-md section-box text-center">
+
+  <div class="mx-auto mb-8 w-40 h-40 rounded-full border-4 border-green-400/60 overflow-hidden">
+    <img src="https://i.pinimg.com/736x/03/d4/e0/03d4e04ea1654674428bc8b10a315104.jpg"
+         id="server-icon"
+         class="w-full h-full object-cover"/>
+  </div>
+
+  <h1 class="text-5xl font-black mb-6 neon-text">DOY / Midoru</h1>
+
+  <p class="text-green-300/80 mb-6">
+    Elite community for development, UI design and digital products.
+  </p>
+
+  <div class="text-2xl font-bold mb-6">
+    <span id="member-count">0人</span> が参加中
+  </div>
+
+  <a href="https://discord.gg/midoru"
+     class="inline-block px-10 py-4 bg-gradient-to-r from-green-700 via-emerald-500 to-green-600 rounded-xl text-xl font-bold hover:scale-105 transition neon-text">
+     Join Server
+  </a>
+</div>
+
+<!-- SHOP -->
+<div class="w-full max-w-6xl section-box text-center">
+  <h2 class="text-4xl font-bold mb-12 neon-text">Official Shop</h2>
+
+  <div class="grid md:grid-cols-3 gap-10">
+
+    <div class="rainbow-border p-8">
+      <h3 class="text-2xl font-bold mb-4">Digital Products</h3>
+      <p class="text-green-300/70 mb-6">Templates & Scripts</p>
+      <button onclick="openModal('Digital Products')"
+              class="px-6 py-3 bg-green-600 rounded-lg font-bold hover:scale-105 transition">
+        View
+      </button>
+    </div>
+
+    <div class="rainbow-border p-8">
+      <h3 class="text-2xl font-bold mb-4">VIP Membership</h3>
+      <p class="text-green-300/70 mb-6">Private channels & perks</p>
+      <button onclick="openModal('VIP Membership')"
+              class="px-6 py-3 bg-green-600 rounded-lg font-bold hover:scale-105 transition">
+        Subscribe
+      </button>
+    </div>
+
+    <div class="rainbow-border p-8">
+      <h3 class="text-2xl font-bold mb-4">Community Perks</h3>
+      <p class="text-green-300/70 mb-6">Events & giveaways</p>
+      <button onclick="openModal('Community Perks')"
+              class="px-6 py-3 bg-green-600 rounded-lg font-bold hover:scale-105 transition">
+        Explore
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Discord説明 -->
+<div class="w-full max-w-6xl section-box text-center">
+  <h2 class="text-4xl font-bold mb-10 neon-text">About Our Discord</h2>
+
+  <p class="text-lg text-green-300/80 mb-10 max-w-3xl mx-auto">
+    A structured hub for creators and developers.
+    Collaboration, marketplace, private networking.
+  </p>
+
+  <div class="grid md:grid-cols-3 gap-8">
+
+    <div class="rainbow-border p-8">
+      <h3 class="text-xl font-bold mb-4">Development Zone</h3>
+      <p class="text-green-300/70">Code support & UI feedback</p>
+    </div>
+
+    <div class="rainbow-border p-8">
+      <h3 class="text-xl font-bold mb-4">Shop Server</h3>
+      <p class="text-green-300/70">Safe digital transactions</p>
+    </div>
+
+    <div class="rainbow-border p-8">
+      <h3 class="text-xl font-bold mb-4">Private Network</h3>
+      <p class="text-green-300/70">Invite-only channels</p>
+    </div>
+
+  </div>
+</div>
+
+<footer class="text-center mb-10 opacity-60">
+  © 2026 DOY / Midoru
+</footer>
+
+<!-- モーダル -->
+<div id="modal" class="modal">
+  <div class="modal-content rainbow-border">
+    <h2 id="modal-title" class="text-2xl font-bold mb-6 neon-text"></h2>
+    <p class="text-green-300/80 mb-6">
+      Payment system can be integrated here.
+    </p>
+    <button onclick="closeModal()"
+            class="px-6 py-3 bg-red-600 rounded-lg font-bold hover:scale-105 transition">
+      Close
+    </button>
+  </div>
+</div>
+
+<script>
+/* particles */
+tsParticles.load("tsparticles", {
+  particles: {
+    number: { value: 80 },
+    color: { value: ["#00ff9d","#00cc7a","#009966"] },
+    shape: { type: "circle" },
+    opacity: { value: 0.3, random: true },
+    size: { value: 3, random: true },
+    move: { enable: true, speed: 1 }
+  }
+});
+
+/* 回転アイコン */
+gsap.set("#server-icon", { transformOrigin: "50% 50%" });
+
+gsap.to("#server-icon", {
+  rotation: "+=360",
+  duration: 30,
+  repeat: -1,
+  ease: "none"
+});
+
+/* ふわふわ */
+gsap.to("#server-icon", {
+  y: 10,
+  duration: 2,
+  repeat: -1,
+  yoyo: true,
+  ease: "sine.inOut"
+});
+
+/* カウントアニメ */
+let target = 479182;
+let obj = { val: 0 };
+
+gsap.to(obj, {
+  val: target,
+  duration: 2,
+  onUpdate: () => {
+    document.getElementById("member-count").textContent =
+      Math.round(obj.val).toLocaleString() + "人";
+  }
+});
+
+/* セクションフェード */
+gsap.from(".section-box", {
+  opacity: 0,
+  y: 60,
+  duration: 1,
+  stagger: 0.3,
+  ease: "power3.out"
+});
+
+/* モーダル */
+function openModal(title) {
+  document.getElementById("modal-title").textContent = title;
+  gsap.to("#modal", { opacity:1, pointerEvents:"auto", duration:0.4 });
+}
+
+function closeModal() {
+  gsap.to("#modal", { opacity:0, pointerEvents:"none", duration:0.4 });
+}
+</script>
+
+</body>
+</html>
